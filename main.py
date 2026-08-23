@@ -6,13 +6,9 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
-import models
 import schemas
 import crud
-from database import engine, get_db
-
-# Create database tables
-models.Base.metadata.create_all(bind=engine)
+from database import get_db
 
 app = FastAPI(
     title="Project Manager API",

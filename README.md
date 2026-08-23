@@ -11,14 +11,18 @@ A Trello/Linear-style project management app for tracking work across a four-lev
 
 ## Tech stack
 
-- **Backend**: FastAPI, SQLAlchemy, Pydantic, SQLite
+- **Backend**: FastAPI, SQLAlchemy, Pydantic, PostgreSQL
 - **Frontend**: Static HTML/CSS/JS (no build step)
 
 ## Getting started
 
 ### Local (Python)
 
+Requires a running PostgreSQL instance. Set the connection string via `DATABASE_URL` (defaults to `postgresql://postgres:postgres@localhost:5432/flowplan` if unset):
+
 ```bash
+export DATABASE_URL=postgresql://<user>:<password>@<host>:5432/<database>
+
 pip install -r requirements.txt
 uvicorn main:app --reload
 ```
@@ -38,7 +42,7 @@ curl -X POST http://127.0.0.1:8000/api/seed
 
 ```bash
 docker build -t flowplan .
-docker run -p 8000:8000 flowplan
+docker run -p 8000:8000 -e DATABASE_URL=postgresql://<user>:<password>@<host>:5432/<database> flowplan
 ```
 
 Then open http://localhost:8000/.

@@ -191,7 +191,9 @@ class FlowPlanApp {
     });
 
     // Seed Data
-    this.btnSeedData.addEventListener('click', () => this.seedData());
+    if (this.btnSeedData) {
+      this.btnSeedData.addEventListener('click', () => this.seedData());
+    }
 
     // Search Use Cases
     this.usecaseSearchInput.addEventListener('input', (e) => this.renderUseCaseList(e.target.value));
